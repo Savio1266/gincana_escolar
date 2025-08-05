@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Bem-vindo ao Sistema da Gincana{% endblock %}
+
+{% block content %}
+<div class="form-container" style="text-align: center; padding: 40px 20px; max-width: 600px; margin: auto;">
+    <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Logo da Escola"
+         style="width: 120px; margin-bottom: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+    <h2 style="color: #1565c0; font-size: 28px; margin-bottom: 15px; font-weight: bold;">
+        Sistema da Gincana Escolar<br>CEF 07 de Sobradinho
+    </h2>
+
+    <p style="font-size: 18px; color: #444; margin-bottom: 35px;">
+        Escolha abaixo como deseja acessar:
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 20px;">
+        <a href="{{ url_for('login') }}" class="big-card azul" style="padding: 15px 40px; font-size: 18px;">Entrar</a>
+        <a href="{{ url_for('cadastro') }}" class="big-card amarelo" style="padding: 15px 40px; font-size: 18px;">Cadastrar</a>
+    </div>
+</div>
+{% endblock %}

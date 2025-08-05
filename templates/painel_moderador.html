@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Painel do Moderador{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 1000px;">
+    <h2 style="margin-bottom: 30px;">Painel do Moderador</h2>
+
+    <div class="dashboard">
+        <a href="{{ url_for('cadastro_prova') }}" class="big-card azul">
+            <span>Cadastrar Provas</span>
+        </a>
+        <a href="{{ url_for('visualizar_provas') }}" class="big-card verde">
+            <span>Visualizar Provas</span>
+        </a>
+        <a href="{{ url_for('cadastro_turma') }}" class="big-card azul">
+            <span>Cadastrar Turmas</span>
+        </a>
+        <a href="{{ url_for('visualizar_turmas') }}" class="big-card verde">
+            <span>Visualizar Turmas</span>
+        </a>
+        <a href="{{ url_for('visualizar_usuarios') }}" class="big-card roxo">
+            <span>Professores e Coordenadores</span>
+        </a>
+        <a href="{{ url_for('lancar_pontuacao') }}" class="big-card roxo">
+            <span>Lançar Pontuação</span>
+        </a>
+        <a href="{{ url_for('historico_pontuacoes') }}" class="big-card vermelho">
+            <span>Histórico de Pontuações</span>
+        </a>
+        <a href="{{ url_for('aprovar_rejeitar') }}" class="big-card laranja">
+            <span>Aprovar/Rejeitar Cadastros</span>
+        </a>
+        <a href="{{ url_for('associar_professor_turma') }}" class="big-card laranja">
+            <span>Associar Professor</span>
+        </a>
+        <a href="{{ url_for('visualizar_associados') }}" class="big-card azul">
+            <span>Visualizar Associados</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

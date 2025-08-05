@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Histórico de Pontuações{% endblock %}
+
+{% block content %}
+<h2>Histórico de Pontuações</h2>
+
+<form method="get" style="text-align: center; margin-bottom: 20px;">
+    <label for="turma_id" style="font-weight: bold;">Filtrar por Turma:</label>
+    <select name="turma_id" id="turma_id" onchange="this.form.submit()" style="padding: 8px; border-radius: 6px;">
+        <option value="">Selecione uma Turma</option>
+        {% for turma in turmas %}
+            <option value="{{ turma.id }}" {% if turma_id and turma.id == turma_id|int %}selected{% endif %}>{{ turma.nome }}</option>
+        {% endfor %}
+    </select>
+    {% if turma_id %}
+    <a href="{{ url_for('historico_pontuacoes') }}" class="btn" style="margin-left: 15px; background-color: #f44336;">Limpar Filtro</a>
+    {% endif %}
+</form>
+
+{% if turma_id %}
+<div class="container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Turma</th>
+                <th>Prova</th>
+                <th>Item</th>
+                <th>Pontos</th>
+                <th>Multiplicador</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in historico %}
+            <tr>
+                <td>{{ p.turma.nome if p.turma else 'Não encontrado' }}</td>
+                <td>{{ p.prova.nome if p.prova else 'Não encontrado' }}</td>
+                <td>{{ p.item }}</td>
+                <td>{{ p.pontos }}</td>
+                <td>x{{ p.multiplicador }}</td>
+                <td>{{ p.data.strftime('%d/%m/%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+            {% if not historico %}
+            <tr><td colspan="6" style="text-align: center;">Nenhuma pontuação registrada.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    {% if historico %}
+    <div style="margin-top: 20px; text-align: right; font-weight: bold; color: #1565c0;">
+        Pontuação total: {{ total_pontos }} pontos
+    </div>
+    {% endif %}
+</div>
+{% else %}
+<div style="text-align: center; margin-top: 40px; font-size: 18px; color: #555;">
+    Selecione uma turma para visualizar o histórico de pontuações.
+</div>
+{% endif %}
+
+<a href="{{ url_for('painel_' + perfil) }}" class="btn" style="background: gray; margin-top: 20px;">Voltar ao Painel</a>
+{% endblock %}

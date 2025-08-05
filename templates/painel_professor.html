@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Painel do Professor{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 1000px; margin: auto; padding: 40px 20px;">
+    <h2 style="margin-bottom: 30px; text-align: center;">Painel do Professor</h2>
+
+    {% if turmas_associadas %}
+        <h3 style="font-size: 1.8em; color: #1e88e5; margin-bottom: 30px; text-align: center;">
+            Minhas Turmas Associadas
+        </h3>
+
+        {% for turma in turmas_associadas %}
+            <div class="turma-section" style="background: #f9f9f9; border-radius: 12px; padding: 30px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <h4 class="turma-title" style="font-size: 20px; font-weight: bold; text-align: center; color: #1565c0; margin-bottom: 20px;">
+                    {{ turma.nome }} (ID: {{ turma.id }})
+                </h4>
+
+                {% set historico = pontuacoes_por_turma[turma.id] %}
+                {% if historico %}
+                    <div class="table-responsive">
+                        <table class="data-table" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background-color: #2196f3; color: white;">
+                                    <th style="padding: 12px;">Data</th>
+                                    <th style="padding: 12px;">Prova</th>
+                                    <th style="padding: 12px;">Item</th>
+                                    <th style="padding: 12px;">Pontos</th>
+                                    <th style="padding: 12px;">Multiplicador</th>
+                                    <th style="padding: 12px;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in historico|sort(attribute='data', reverse=True) %}
+                                <tr style="text-align: center; background-color: {% if loop.index0 % 2 == 0 %}#ffffff{% else %}#f1f1f1{% endif %};">
+                                    <td style="padding: 10px;">{{ p.data.strftime('%d/%m/%Y %H:%M') }}</td>
+                                    <td style="padding: 10px;">{{ p.prova.nome if p.prova else 'N/A' }}</td>
+                                    <td style="padding: 10px;">{{ p.item }}</td>
+                                    <td style="padding: 10px;">{{ p.pontos / p.multiplicador if p.multiplicador else p.pontos }}</td>
+                                    <td style="padding: 10px;">x{{ p.multiplicador }}</td>
+                                    <td style="padding: 10px;">{{ p.pontos }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 15px; text-align: right; font-weight: bold; color: #1565c0;">
+                        Total acumulado: {{ historico | sum(attribute='pontos') }} pontos
+                    </div>
+                {% else %}
+                    <p class="no-data-message" style="text-align: center; color: #999; margin-top: 15px;">
+                        Nenhum lançamento de pontuação para esta turma ainda.
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-data-message" style="text-align: center; color: #999;">
+            Você não está associado a nenhuma turma ainda.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Associar Professor a Turma{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Associar Professor a Turma</h2>
+    <form method="POST">
+        <label for="professor_id">Professor:</label>
+        <select name="professor_id" id="professor_id" required>
+            <option value="">Selecione um professor</option>
+            {% for professor in professores %}
+            <option value="{{ professor.id }}">{{ professor.nome }} ({{ professor.login }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="turma_id">Turma:</label>
+        <select name="turma_id" id="turma_id" required>
+            <option value="">Selecione uma turma</option>
+            {% for turma in turmas %}
+            <option value="{{ turma.id }}">{{ turma.nome }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Associar</button>
+    </form>
+    <div class="button-center-wrapper">
+        <a href="{{ url_for('painel_moderador') }}" class="button-back">
+            Voltar ao Painel do Moderador
+        </a>
+    </div>
+</div>
+{% endblock %}

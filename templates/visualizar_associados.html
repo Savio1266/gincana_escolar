@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Professores Associados{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Professores Associados às Turmas</h2>
+
+    {% if professores %}
+        <ul style="list-style: none; padding: 0;">
+            {% for professor in professores %}
+                <li style="margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 10px;">
+                    <strong>{{ professor.nome }}</strong> ({{ professor.login }})<br>
+                    Turmas:
+                    {% if professor.turmas_associadas %}
+                        {{ professor.turmas_associadas | map(attribute='nome') | join(', ') }}
+                    {% else %}
+                        <em>Não associado a nenhuma turma.</em>
+                    {% endif %}
+                    <div style="margin-top: 10px;">
+                        <a href="{{ url_for('editar_associacao', professor_id=professor.id) }}" class="btn">Editar</a>
+                        <a href="{{ url_for('excluir_associacao', professor_id=professor.id) }}" class="btn" style="background-color: red;" onclick="return confirm('Tem certeza que deseja remover todas as associações deste professor?')">Excluir</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum professor cadastrado.</p>
+    {% endif %}
+
+    <div class="button-center-wrapper" style="margin-top: 30px;">
+        <a href="{{ url_for('painel_moderador') }}" class="button-back">
+            Voltar ao Painel do Moderador
+        </a>
+    </div>
+</div>
+{% endblock %}

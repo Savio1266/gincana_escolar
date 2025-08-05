@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Editar Turma{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2>Editar Turma</h2>
+    <form method="POST">
+        <input type="text" name="nome" value="{{ turma.nome }}" required placeholder="Nome da Turma">
+        <button type="submit" class="btn">Salvar Alterações</button>
+    </form>
+    <a href="{{ url_for('visualizar_turmas') }}" class="btn" style="background: gray; margin-top: 20px;">Cancelar</a>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Cadastrar Turma{% endblock %}
+{% block content %}
+<h2>Cadastrar Turma</h2>
+
+<form method="POST" class="form-container">
+    <input type="text" name="nome" placeholder="Nome da Turma" required>
+    <button type="submit" class="btn">Cadastrar Turma</button>
+</form>
+
+<a href="{{ url_for('painel_moderador') }}" class="btn" style="background: gray; margin-top: 20px;">Voltar ao Painel</a>
+{% endblock %}

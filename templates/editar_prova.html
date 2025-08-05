@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Editar Prova{% endblock %}
+{% block content %}
+<h2>Editar Prova</h2>
+
+<form method="POST" class="form-container">
+    <input type="text" name="nome" value="{{ prova.nome }}" placeholder="Nome da Prova" required>
+
+    <select name="tipo" required>
+        <option value="">Selecione o Tipo de Prova</option>
+        <option value="Arrecadação Mantimentos" {% if prova.tipo == 'Arrecadação Mantimentos' %}selected{% endif %}>Arrecadação de Mantimentos</option>
+        <option value="Arrecadação Papelaria" {% if prova.tipo == 'Arrecadação Papelaria' %}selected{% endif %}>Arrecadação de Papelaria</option>
+        <option value="Jogos Eletrônicos" {% if prova.tipo == 'Jogos Eletrônicos' %}selected{% endif %}>Competição Jogos Eletrônicos</option>
+        <option value="Interclasse" {% if prova.tipo == 'Interclasse' %}selected{% endif %}>Jogos Interclasse</option>
+        <option value="Gincana Geral" {% if prova.tipo == 'Gincana Geral' %}selected{% endif %}>Gincana Escolar (Geral)</option>
+        <option value="Outro" {% if prova.tipo == 'Outro' %}selected{% endif %}>Outro Tipo de Prova</option>
+    </select>
+
+    <input type="number" name="pontuacao" value="{{ prova.pontuacao }}" placeholder="Pontuação Base da Prova (ex: 100)" required>
+
+    <textarea name="configuracoes" rows="5" placeholder="Configurações específicas (opcional)">{{ prova.configuracoes }}</textarea>
+
+    <button type="submit" class="btn">Salvar Alterações</button>
+</form>
+
+<a href="{{ url_for('visualizar_provas') }}" class="btn" style="background: gray; margin-top: 20px;">Voltar para Lista de Provas</a>
+{% endblock %}

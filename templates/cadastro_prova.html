@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Cadastro de Prova{% endblock %}
+{% block content %}
+<h2>Cadastro de Prova</h2>
+<form method="POST" class="form-container">
+    <input type="text" name="nome" placeholder="Nome da Prova" required>
+
+    <select name="tipo" required>
+        <option value="">Selecione o Tipo de Prova</option>
+        <option value="Arrecadação Mantimentos">Arrecadação de Mantimentos</option>
+        <option value="Arrecadação Papelaria">Arrecadação de Papelaria</option>
+        <option value="Jogos Eletrônicos">Competição Jogos Eletrônicos</option>
+        <option value="Interclasse">Jogos Interclasse</option>
+        <option value="Gincana Geral">Gincana Escolar (Geral)</option>
+        <option value="Outro">Outro Tipo de Prova</option>
+    </select>
+
+    <input type="number" name="pontuacao" placeholder="Pontuação Base da Prova (ex: 100)" required>
+
+    <textarea name="configuracoes" placeholder="Configurações específicas (opcional)" rows="5" style="resize: vertical;"></textarea>
+
+    <button type="submit" class="btn">Cadastrar Prova</button>
+</form>
+
+<a href="{{ url_for('painel_moderador') }}" class="btn" style="background: gray; margin-top: 20px;">Voltar ao Painel</a>
+{% endblock %}

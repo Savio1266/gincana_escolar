@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Associação{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Editar Associações de {{ professor.nome }}</h2>
+
+    <form method="POST">
+        <label for="turmas">Selecione as Turmas:</label><br>
+        {% for turma in turmas %}
+            <div style="margin: 5px 0;">
+                <input type="checkbox" name="turmas" value="{{ turma.id }}" id="turma_{{ turma.id }}"
+                    {% if turma in professor.turmas_associadas %}checked{% endif %}>
+                <label for="turma_{{ turma.id }}">{{ turma.nome }}</label>
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn">Salvar Alterações</button>
+    </form>
+
+    <div class="button-center-wrapper" style="margin-top: 20px;">
+        <a href="{{ url_for('visualizar_associados') }}" class="button-back">Voltar</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Painel do Coordenador{% endblock %}
+{% block content %}
+<div class="form-container" style="text-align: center;">
+    <h2 style="margin-bottom: 30px;">Painel do Coordenador</h2>
+
+    <div class="dashboard">
+        <a href="{{ url_for('cadastro_prova') }}" class="big-card azul">
+            <span>Cadastrar Provas</span>
+        </a>
+        <a href="{{ url_for('visualizar_provas') }}" class="big-card verde">
+            <span>Visualizar Provas</span>
+        </a>
+        <a href="{{ url_for('cadastro_turma') }}" class="big-card azul">
+            <span>Cadastrar Turmas</span>
+        </a>
+        <a href="{{ url_for('visualizar_turmas') }}" class="big-card verde">
+            <span>Visualizar Turmas</span>
+        </a>
+        <a href="{{ url_for('visualizar_usuarios') }}" class="big-card roxo">
+            <span>Professores e Coordenadores</span>
+        </a>
+        <a href="{{ url_for('lancar_pontuacao') }}" class="big-card roxo">
+            <span>Lançar Pontuação</span>
+        </a>
+        <a href="{{ url_for('historico_pontuacoes') }}" class="big-card vermelho">
+            <span>Histórico de Pontuações</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
